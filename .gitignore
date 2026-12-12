@@ -1,0 +1,5 @@
+node_modules/
+.work/
+.npm-cache/
+osm[0-2].json
+*.zip

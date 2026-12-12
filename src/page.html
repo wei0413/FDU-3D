@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f3ff">
+<title>复旦大学 · 邯郸校区 | FDU 3D</title>
+<meta name="description" content="复旦大学邯郸校区非官方三维导览。漫步光华楼前草坪，探访相辉堂、燕园和老校门。">
+<meta property="og:title" content="FDU-3D · 复旦大学邯郸校区">
+<meta property="og:description" content="在浏览器里鸟瞰校园或沿路漫步，看看不同时刻的复旦。">
+<meta property="og:image" content="https://wei0413.github.io/FDU-3D/preview.jpg">
+<meta property="og:type" content="website">
+<style>/* CSS */</style></head>
+<body>
+<canvas id="scene" aria-label="三维校园，拖动旋转，滚轮缩放"></canvas>
+<div id="labels"></div>
+<header>
+ <div class="glass brand">
+ <svg viewBox="0 0 44 44" class="logo" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 37h40M4 34V23l7-2m22 0 7 2v11M11 34V7l8-2v29m6 0V5l8 2v27M9 7l11-3m4 0 11 3M19 17h6m-6 4h6M8 29h28M15 10v15m14-15v15"/></svg>
+ <div><strong>复旦大学</strong><small>FUDAN UNIVERSITY</small></div><i></i><span>邯郸校区</span></div>
+ <div id="searchBox"><div class="glass search"><span data-icon="search"></span><input id="search" placeholder="搜索建筑、景点" aria-label="搜索建筑或景点" autocomplete="off"><kbd>/</kbd></div>
+ <section class="glass" id="results" hidden></section></div>
+</header>
+<div class="tools">
+ <button id="light" class="glass" title="光照与季节"><span id="sun" data-icon="sun"></span><b id="time">15:00</b><span data-icon="down"></span></button>
+ <div class="glass group"><button id="tags" title="显示或隐藏地标" data-icon="tag" class="on"></button><button id="full" title="全屏" data-icon="full"></button><button id="help" title="操作指南" data-icon="help"></button></div>
+</div>
+<section class="glass panel" id="environment" hidden>
+ <h3>光照与季节</h3><label>时刻 <output id="clock">15:00</output></label>
+ <input type="range" id="hour" min="0" max="23.75" step=".25" value="15" aria-label="时刻">
+ <div class="row" id="hours"><button value="6">清晨</button><button value="12">正午</button><button value="17.75">黄昏</button><button value="21">夜晚</button></div>
+ <label>季节</label><div class="row" id="seasons"><button>春</button><button class="active">夏</button><button>秋</button><button>冬</button></div>
+</section>
+<section class="glass panel" id="info" hidden>
+ <button class="close" data-icon="close" title="关闭"></button><h3>漫游指南</h3>
+ <p>左键拖动旋转，右键或按住 Shift 拖动平移。滚轮缩放，点选建筑查看详情。</p>
+ <p>触屏单指旋转，双指移动或捏合缩放。平面模式可直接拖动。</p>
+ <p>步行时拖动环顾，用 WASD、方向键或屏幕摇杆移动。按住 Shift 加速，Esc 返回。</p>
+ <p>导览会沿校园道路自动前进，可暂停、拖动进度或环顾四周。</p>
+ <hr><small>非官方校园模型，楼高、外观及景观为近似表现，仅供游览。<a href="https://jijian.fudan.edu.cn/c9/cd/c43607a641485/page.htm" target="_blank" rel="noopener">校方地图 ↗</a></small>
+</section>
+<section class="glass" id="place" hidden><button class="close" title="关闭" data-icon="close"></button>
+ <small id="category"></small><h2 id="name"></h2><p id="desc"></p>
+ <div class="row"><button id="front">正面</button><button id="side">侧面</button><button id="roof">俯瞰</button></div>
+ <button class="primary" id="near" data-icon="walk">在附近步行</button></section>
+<div id="nav">
+ <button id="north" title="朝北" class="glass"><b>N</b><svg viewBox="0 0 28 32"><path fill="#ef5948" d="M14 0 23 18 14 14 5 18Z"/><path fill="#75869c" d="M14 32 23 18 14 14 5 18Z"/></svg></button>
+ <div class="glass group"><button id="in" title="放大" data-icon="plus"></button><button id="out" title="缩小" data-icon="minus"></button></div>
+ <button id="home" title="返回初始视角" class="glass" data-icon="home"></button>
+</div>
+<button class="glass" id="mini" title="打开全校平面图"><canvas width="376" height="250" id="map"></canvas><span data-icon="expand"></span></button>
+<nav id="dock" class="glass">
+ <button id="orbit" class="active" data-icon="cube">三维</button>
+ <button id="plan" data-icon="map">平面</button><i></i>
+ <button id="walk" data-icon="walk">步行</button>
+ <button id="tour" data-icon="route">导览</button>
+</nav>
+<div id="stick" hidden><div></div></div>
+<div id="playing" class="glass" hidden>
+ <b id="mode"></b><button id="pause" data-icon="pause" title="暂停"></button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="导览进度"><button id="exit" data-icon="close">退出</button>
+</div>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · 非官方模型</footer>
+<div id="loading">正在构建复旦校园…</div>
+<script>/* APP */</script>
+</body></html>
