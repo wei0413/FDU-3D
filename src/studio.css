@@ -1,0 +1,57 @@
+#sightline{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#nearShot{background:#e5f0ff!important;color:#1150b5!important;box-shadow:none}
+#nearShot:not([hidden])+#near{margin-top:7px}
+#campus{border-radius:8px;padding:7px 3px;gap:4px}#campus svg{width:14px}
+#campusList{position:absolute;left:0;top:calc(100% + 10px);padding:11px;width:295px;max-height:65vh;overflow:auto}
+#campusList a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding:11px 10px;border-radius:10px;color:inherit}
+#campusList a[aria-current],#campusList a:hover{color:#104eb9;background:#e9f2ff}
+#campusList a span{font-size:12px;color:#637794}
+#campusList>small{display:block;padding:4px 9px 9px}
+#photo{color:#145bd1}#photo svg{stroke-width:2}
+#guide{position:fixed;pointer-events:none;box-shadow:0 0 0 300vw #0e233da8;outline:1px solid #ffffff94}
+#guide .grid{width:100%;height:100%;background:linear-gradient(90deg,transparent calc(100% - 1px),#ffffff9c 0),linear-gradient(0deg,transparent calc(100% - 1px),#ffffff9c 0);background-size:33.33333% 33.33333%}
+#studio{position:fixed;width:306px;left:var(--edge);top:calc(var(--edge) + 80px);padding:14px 18px 18px;max-height:calc(100% - 140px);overflow:auto;border-radius:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#progressLabel{font-size:12px;color:#35609b;font-weight:600;letter-spacing:.4px}
+#photoExit{height:28px;width:28px;border-radius:8px}
+#choices{display:flex;gap:6px;margin:10px 0 15px}
+#choices button{white-space:nowrap;background:#e6eef7;border-radius:8px;flex:1;height:32px;font-weight:600;font-size:13px}
+#studio h2{margin:0 0 5px;font-size:20px}
+#tagsLine{color:#2961a8;font-size:13px;font-weight:500}
+#studio p{line-height:1.65;margin:8px 0}
+#refs{font-size:12px;color:#476d96;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:3px 10px}
+#refs a{text-decoration:none}#refs a:hover{text-decoration:underline}
+#studio small{display:block;font-size:11px;margin-top:10px}
+.actions{margin-top:10px}
+.actions button{font-size:13px;min-width:37px;height:39px;border-radius:10px;background:#ecf2f9;padding:4px}
+.actions .primary{margin:0;min-width:99px}
+#studio button:disabled{opacity:.5}#studio button:hover{background:#dce8fd}
+#studio svg{width:17px;height:17px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;border-radius:20px;z-index:6;max-width:95vw;white-space:nowrap;font-size:13px}
+#toast input{min-width:230px}
+body.studio #nav,body.studio #mini,body.studio #searchBox,body.studio #place,body.studio #tags,body.studio #help,body.studio #playing,body.studio #stick,body.studio #dock{display:none}
+body.studio #labels{z-index:1}body.studio #studio{z-index:1}
+body.studio .marker{background:#153456;color:white}
+body.studio .marker.main{background:#1460d8}
+body.studio #environment{z-index:4}
+@media(max-width:960px){#dock button{padding:0 10px}}
+@media(max-width:800px){
+ .brand{gap:4px;padding:0 8px}.brand strong{letter-spacing:2px}#campus{padding:5px 0}.brand small{font-size:6px}
+ #campusList{width:268px}
+ #dock button{flex-direction:column;font-size:11px;height:49px;min-width:54px;gap:1px;padding:0 10px}#dock i{display:none}
+ #studio{width:calc(100% - 20px);top:auto;bottom:23px;left:10px;padding:10px 14px;max-height:40vh}
+ #progressLabel{font-size:11px}#studio h2{font-size:16px;margin:4px 0}
+ #choices{position:absolute;top:10px;right:50px;gap:3px;margin:0}#choices button{height:27px;min-width:34px;padding:0 4px;font-size:11px}
+ #studio #tagsLine{font-size:11px}#studio p{font-size:12px;line-height:1.45;margin:3px 0 6px}
+ #refs{font-size:10px;margin-bottom:6px;gap:2px 8px}
+ #studio .row button{padding:5px}#studio small{font-size:10px;margin-top:4px}
+ .actions{margin-top:6px}.actions button{height:32px}
+ body.studio .tools .group{display:none}
+ body.studio #environment{top:76px}
+}
+@media(max-width:370px){.brand{padding:0 6px}.brand .logo{width:25px}.brand i{margin:0 2px}#light{padding:0 6px;font-size:12px}.tools .group button{width:31px}}
+@media(max-height:540px) and (orientation:landscape){
+ #studio{top:77px;left:10px;width:280px;max-height:calc(100% - 100px);padding:8px 12px}
+ #choices{position:static;margin:4px 0}#studio h2{font-size:15px;margin:0}
+ #studio p{font-size:12px;margin:3px 0}#studio small{display:none}
+}

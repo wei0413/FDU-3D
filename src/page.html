@@ -2,19 +2,21 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f3ff">
 <title>复旦大学 · 邯郸校区 | FDU 3D</title>
-<meta name="description" content="复旦大学邯郸校区非官方三维导览。漫步光华楼前草坪，探访相辉堂、燕园和老校门。">
-<meta property="og:title" content="FDU-3D · 复旦大学邯郸校区">
+<meta name="description" content="漫游复旦大学邯郸、江湾、枫林、张江四个校区，解锁 12 个拍照机位，制作校园明信片。">
+<meta property="og:title" content="FDU-3D · 漫游复旦四校区">
 <meta property="og:description" content="在浏览器里鸟瞰校园或沿路漫步，看看不同时刻的复旦。">
 <meta property="og:image" content="https://wei0413.github.io/FDU-3D/preview.jpg">
 <meta property="og:type" content="website">
 <style>/* CSS */</style></head>
 <body>
 <canvas id="scene" aria-label="三维校园，拖动旋转，滚轮缩放"></canvas>
+<svg id="sightline" hidden aria-hidden="true"></svg>
 <div id="labels"></div>
 <header>
  <div class="glass brand">
  <svg viewBox="0 0 44 44" class="logo" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 37h40M4 34V23l7-2m22 0 7 2v11M11 34V7l8-2v29m6 0V5l8 2v27M9 7l11-3m4 0 11 3M19 17h6m-6 4h6M8 29h28M15 10v15m14-15v15"/></svg>
- <div><strong>复旦大学</strong><small>FUDAN UNIVERSITY</small></div><i></i><span>邯郸校区</span></div>
+ <div><strong>复旦大学</strong><small>FUDAN UNIVERSITY</small></div><i></i><button id="campus" aria-expanded="false" aria-controls="campusList"><span id="campusName">邯郸校区</span><span data-icon="down"></span></button></div>
+ <section id="campusList" class="glass" hidden></section>
  <div id="searchBox"><div class="glass search"><span data-icon="search"></span><input id="search" placeholder="搜索建筑、景点" aria-label="搜索建筑或景点" autocomplete="off"><kbd>/</kbd></div>
  <section class="glass" id="results" hidden></section></div>
 </header>
@@ -34,11 +36,13 @@
  <p>触屏单指旋转，双指移动或捏合缩放。平面模式可直接拖动。</p>
  <p>步行时拖动环顾，用 WASD、方向键或屏幕摇杆移动。按住 Shift 加速，Esc 返回。</p>
  <p>导览会沿校园道路自动前进，可暂停、拖动进度或环顾四周。</p>
- <hr><small>非官方校园模型，楼高、外观及景观为近似表现，仅供游览。<a href="https://jijian.fudan.edu.cn/c9/cd/c43607a641485/page.htm" target="_blank" rel="noopener">校方地图 ↗</a></small>
+ <p>点击左上角切换校区。「拍照」可查看推荐站位、试拍、复制机位链接和保存明信片。打卡进度仅在本机保存。</p>
+ <hr><small>非官方校园模型，楼高、外观及景观为近似表现，仅供游览。<a href="https://jijian.fudan.edu.cn/43607/list.htm" target="_blank" rel="noopener">校方地图 ↗</a></small>
 </section>
 <section class="glass" id="place" hidden><button class="close" title="关闭" data-icon="close"></button>
  <small id="category"></small><h2 id="name"></h2><p id="desc"></p>
  <div class="row"><button id="front">正面</button><button id="side">侧面</button><button id="roof">俯瞰</button></div>
+ <button class="primary" id="nearShot" data-icon="camera" hidden>预览推荐机位</button>
  <button class="primary" id="near" data-icon="walk">在附近步行</button></section>
 <div id="nav">
  <button id="north" title="朝北" class="glass"><b>N</b><svg viewBox="0 0 28 32"><path fill="#ef5948" d="M14 0 23 18 14 14 5 18Z"/><path fill="#75869c" d="M14 32 23 18 14 14 5 18Z"/></svg></button>
@@ -51,11 +55,24 @@
  <button id="plan" data-icon="map">平面</button><i></i>
  <button id="walk" data-icon="walk">步行</button>
  <button id="tour" data-icon="route">导览</button>
+ <button id="photo" data-icon="camera">拍照</button>
 </nav>
 <div id="stick" hidden><div></div></div>
 <div id="playing" class="glass" hidden>
  <b id="mode"></b><button id="pause" data-icon="pause" title="暂停"></button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="导览进度"><button id="exit" data-icon="close">退出</button>
 </div>
+<div id="guide" hidden><div></div></div>
+<section id="studio" class="glass" hidden>
+ <div class="bar"><span id="progressLabel"></span><button id="photoExit" data-icon="close" title="关闭拍照"></button></div>
+ <div id="choices"></div>
+ <h2 id="shotName"></h2><div id="tagsLine"></div>
+ <p id="tip"></p>
+ <div id="refs"></div>
+ <div class="row"><button id="showMap" data-icon="map">看站位</button><button id="resetShot">重置镜头</button></div>
+ <div class="bar actions"><button id="grid" data-icon="grid" title="九宫格"></button><button id="ratio" title="切换画幅">原幅</button><button id="copy" data-icon="link" title="复制机位链接"></button><button id="save" class="primary" data-icon="save">存明信片</button></div>
+ <small>机位和时段为取景建议，现场以开放范围为准。</small>
+</section>
+<div id="toast" class="glass" role="status" hidden></div>
 <footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · 非官方模型</footer>
 <div id="loading">正在构建复旦校园…</div>
 <script>/* APP */</script>

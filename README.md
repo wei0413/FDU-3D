@@ -1,14 +1,29 @@
-# FDU-3D · 复旦大学邯郸校区
+# FDU-3D · 漫游复旦四校区
 
 **[在线漫游校园](https://wei0413.github.io/FDU-3D/)** · [平面地图](plan.jpg) · [夜景](night.jpg) · [手机预览](mobile.jpg)
 
-从光华楼前的草坪出发，沿着光华大道走到相辉堂。你可以切换鸟瞰和步行视角，也可以点「导览」跟随镜头游览校园。
+在光草仰望双塔，到江湾日湖看倒影，沿着枫林的红砖楼散步，再走过张江的彩虹桥。点击左上角校区名，即可切换四个独立的三维场景。
 
 [![进入复旦大学三维校园](preview.jpg)](https://wei0413.github.io/FDU-3D/)
 
 | 光华楼前草坪 | 相辉堂 |
 | --- | --- |
 | ![光华楼前草坪](walk.jpg) | ![相辉堂](hall.jpg) |
+
+## 四校区 · 十二个拍照机位
+
+| 校区 | 机位一 | 机位二 | 机位三 |
+| --- | --- | --- | --- |
+| [邯郸](https://wei0413.github.io/FDU-3D/?campus=handan) | [光草双塔](https://wei0413.github.io/FDU-3D/?campus=handan&shot=1) | [相辉堂](https://wei0413.github.io/FDU-3D/?campus=handan&shot=2) | [老校门](https://wei0413.github.io/FDU-3D/?campus=handan&shot=3) |
+| [江湾](https://wei0413.github.io/FDU-3D/?campus=jiangwan) | [日湖倒影](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=1) | [圆广场拱窗](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=2) | [草坪与法学楼](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=3) |
+| [枫林](https://wei0413.github.io/FDU-3D/?campus=fenglin) | [东一号楼](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=1) | [康泉图书馆](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=2) | [红砖楼与树影](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=3) |
+| [张江](https://wei0413.github.io/FDU-3D/?campus=zhangjiang) | [三星河拱桥](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=1) | [走向计算机楼](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=2) | [专家楼湖畔](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=3) |
+
+![江湾日湖取景预览](jiangwan-shot.jpg)
+
+点「拍照」切换三个机位。点「看站位」查看地图上的蓝色取景方向，点击编号即可切换。拖动调整朝向，滚轮或双指缩放。支持九宫格、原幅、3∶4 和 16∶9 取景，右上角可以调节时刻和季节。链条按钮复制推荐机位的固定链接，不会包含个人调整。点击「存明信片」导出附有地点、时刻和地图署名的 JPEG，收集进度仅保存在当前浏览器。
+
+取景主题参考[复旦融媒体的四校区打卡清单](https://news.fudan.edu.cn/2020/0921/c5a106372/page.htm)、[毕业合影记录](https://news.fudan.edu.cn/2024/0614/c2991a141245/page.htm)、[澎湃号江湾声音地图](https://www.thepaper.cn/newsDetail_forward_10923143)、[枫林影像](https://fenglin.fudan.edu.cn/20240/list.htm)和[张江校区图集](https://zjb.fudan.edu.cn/xqjs.htm)。选择标准为有公开影像或文字记录、场景有辨识度、能在模型中找到开阔站位。编号只表示浏览顺序。相机坐标、焦距和时间是模型中的创作建议，未经实地测量。每个机位的参考链接见页面或 `src/campuses.js`。
 
 ## 离线体验
 
@@ -18,16 +33,17 @@
 
 - 左键旋转，右键或 Shift 加左键平移，滚轮缩放。触屏支持单指拖动、双指平移和捏合缩放。
 - 按 `/` 搜索建筑和景点。试试“光华楼”“相辉堂”或“二教”。点选楼名或建筑，可切换正面、侧面和俯瞰，也可从附近开始走。
-- “步行”默认从光华楼前草坪开始。用 WASD、方向键或摇杆移动，按住左 Shift 加速，拖动环顾。Esc 退出。
-- “导览”从日月路出发，沿光华大道看双塔，再去相辉堂和老校门附近。可暂停或拖动进度，拖动环顾会自动暂停。
+- “步行”默认从本校区第一处取景点开始。用 WASD、方向键或摇杆移动，按住左 Shift 加速，拖动环顾。Esc 退出。
+- 每个校区有一条独立的预设导览。邯郸路线从日月路出发，沿光华大道看双塔，再去相辉堂和老校门附近。可暂停或拖动进度，拖动环顾会自动暂停。
 - 点击右上角时刻，调节日照、窗灯与四季树色。点击指北针朝北，房屋按钮恢复初始视角。
 
 ## 范围与数据
 
-本项目是独立实现的非官方校园可视化，交互灵感来自 [PKU-3D](https://github.com/sldyns/PKU-3D)。只制作了邯郸校区及部分周边街区，主要表现室外空间。光华楼双塔、相辉堂入口和老校门有专门建模。其余建筑主要按公开轮廓挤出，缺失楼高按楼层或建筑类型估算。外墙、树木、人物、部分地块和远处城市背景为示意。步行有简化的建筑和水面碰撞，导览为预设路线，不提供实地导航或入校指引。
+本项目是独立实现的非官方校园可视化，交互灵感来自 [PKU-3D](https://github.com/sldyns/PKU-3D)。覆盖邯郸、江湾、枫林、张江四个校区的主要室外区域和部分周边街区。光华楼双塔、相辉堂入口、老校门、李兆基图书馆拱窗、东一号楼门廊、康泉图书馆和彩虹桥均有局部建模。其余建筑主要按公开轮廓挤出，缺失楼高按楼层或建筑类型估算。外墙、树木、人物、部分地块和远处城市背景为示意。步行有简化的建筑和水面碰撞，导览为预设路线，不提供实地导航或入校指引。
 
-- 建筑、道路、绿地与水面来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。`src/campus.json` 是按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供的衍生地理数据库，已随源码公开。地图快照取自 2026-12-12，由 VK Maps 的 Overpass 实例提供。转发网页时请保留地图署名，并随附该数据文件或提供其下载链接。
-- 地图使用以光华楼附近为原点的局部米制坐标，x 向东，z 向南。797 个原始建筑轮廓包含楼体分段和周边建筑。合并光华楼子结构后有 792 个建筑轮廓对象。可搜索 273 条记录，含 259 个不同名称。部分楼号加了按位置推断的区域前缀，重名结果的序号仅用于区分搜索项。
+- 建筑、道路、绿地与水面来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。`src/campus.json`、`src/jiangwan.json`、`src/fenglin.json` 和 `src/zhangjiang.json` 是按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供的衍生地理数据库，已随源码公开。地图快照取自 2026-12-12，由 VK Maps 的 Overpass 实例提供。转发网页时请保留地图署名，并随附该数据文件或提供其下载链接。
+- 邯郸地图使用以光华楼附近为原点的局部米制坐标，x 向东，z 向南。797 个原始建筑轮廓包含楼体分段和周边建筑。合并光华楼子结构后有 792 个建筑轮廓对象。可搜索 273 条记录，含 259 个不同名称。部分楼号加了按位置推断的区域前缀，重名结果的序号仅用于区分搜索项。
+- 江湾、枫林、张江分别有 141、193、48 个建筑轮廓，含周边建筑。三校区共增加 80 条可搜索记录。各校区使用独立的局部坐标。枫林东苑底色、三星河宽度及彩虹桥位置为近似示意。[张江馆读者服务中心已迁至计算机楼](https://library.fudan.edu.cn/ec/a1/c42851a519329/page.htm)。
 - 校园背景和地标资料见[复旦大学邯郸校区介绍](https://fisf.fudan.edu.cn/gov/read-48.html)、[基本建设处校园地图](https://jijian.fudan.edu.cn/c9/cd/c43607a641485/page.htm)及[光华楼正面参考](https://english.shanghai.gov.cn/cmsres/23/2300a9cef85446409f6de41c70446a9b/5326c349e6007aa49063399063f9a28b.jpeg)。参考照片没有嵌入项目。
 - [Three.js](https://threejs.org/) 的 MIT 许可保存在网页末尾。
 
@@ -41,13 +57,15 @@ npm run build
 npm test
 ```
 
-构建直接读取已附带的地图数据。测试使用 Playwright Core 和本机 Edge，在桌面与手机视口检查加载、建筑点选、搜索、平面图、漫游、导览进度和夜景，另按每半米一次检查路线是否进入建筑或水面。测试会更新预览截图。
+构建直接读取已附带的地图数据。测试使用 Playwright Core 和本机 Edge，在桌面与手机视口检查加载、建筑点选、搜索、平面图、漫游、导览进度和夜景，另按每半米一次检查路线是否进入建筑或水面。测试还会检查 12 个推荐站位、校区切换、导览及 JPEG 导出。测试会更新预览截图。
 
 `src/world.js` 生成场景，`src/landmarks.js` 构建地标，`src/light.js` 控制天空和光照，`src/main.js` 负责视角、搜索与操作。界面位于 `src/page.html`、`src/icons.js` 和 `src/style.css`。
 
 ### 可选的地图更新
 
-若要重新提取数据，分别把下面三条 Overpass QL 的 JSON 结果保存为项目根目录的 `osm0.json`、`osm1.json`、`osm2.json`。执行 `npm run prepareData`、`npm run build` 和 `npm test`。新快照的建筑和道路可能变化，请核对地标对齐和路线。
+江湾、枫林、张江的可选更新需要 Python 3、requests 与 shapely。先执行 `python tools/fetch-campuses.py` 拉取地图，再执行 `python tools/prepare-campuses.py` 转换。下载器复用 `.work` 下已有的校区缓存，刷新前请先备份并移走旧缓存。运行构建和测试后再发布。
+
+邯郸校区若要重新提取数据，分别把下面三条 Overpass QL 的 JSON 结果保存为项目根目录的 `osm0.json`、`osm1.json`、`osm2.json`。执行 `npm run prepareData`、`npm run build` 和 `npm test`。新快照的建筑和道路可能变化，请核对地标对齐和路线。
 
 ```
 [out:json];(way[building](31.291,121.491,31.309,121.508);relation[building](31.291,121.491,31.309,121.508););out geom;

@@ -1,11 +1,11 @@
 {
   "name": "fdu-3d",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tools/check.mjs",
+    "test": "node tools/check.mjs && node tools/check-campuses.mjs",
     "prepareData": "node tools/prepare.mjs"
   },
   "devDependencies": {

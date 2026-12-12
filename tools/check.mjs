@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {blocked,places,find} from '../src/world.js'
-const route=JSON.parse(readFileSync('src/main.js','utf8').split('const route=')[1].split('\n')[0])
+const route=JSON.parse(readFileSync('src/main.js','utf8').split('const handanRoute=')[1].split('\n')[0])
 for(let i=1;i<route.length;i++){
  const [x,z]=route[i-1], [u,v]=route[i]
  const samples=Math.ceil(Math.hypot(x-u,z-v)*2)

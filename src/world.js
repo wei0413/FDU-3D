@@ -1,8 +1,9 @@
 import * as T from 'three'
-import data from './campus.json' with {type:'json'}
+import {id,data,shots,campusInfo,isHandan} from './campuses.js'
+import {campusDetails,makeWater} from './details.js'
 import {landmarks} from './landmarks.js'
 export const {R,A}=data
-export const B=data.B.filter(b=>!(Math.hypot(b.x,b.z)<58&&!b.n))
+export const B=data.B.filter(b=>!isHandan||!(Math.hypot(b.x,b.z)<58&&!b.n))
 export const places=[...B.filter(b=>b.n!=='相辉堂'||b.z>260),...A.filter(a=>a.n&&!/叶家花园|成嘉|创智/.test(a.n))].filter(b=>b.n)
 export const find=n=>places.find(b=>b.n===n)
 const {sin,cos,PI,hypot,abs}=Math
@@ -19,7 +20,15 @@ export function inside([x,z],p){
  }
  return ok
 }
-export const blocked=(x,z)=>B.some(b=>abs(b.x-x)<115&&abs(b.z-z)<115&&inside([x,z],b.p))||A.some(a=>a.k==='water'&&inside([x,z],a.p))
+export function bridgeAt(x,z){
+ return R.some(r=>r.bridge&&r.p.some(([u,v],i)=>{
+  if(!i)return false
+  const [a,b]=r.p[i-1],dx=u-a,dz=v-b
+  const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz||1)))
+  return hypot(x-a-t*dx,z-b-t*dz)<Math.max(r.w/2,2.6)
+ }))
+}
+export const blocked=(x,z)=>B.some(b=>abs(b.x-x)<115&&abs(b.z-z)<115&&inside([x,z],b.p))||A.some(a=>a.k==='water'&&inside([x,z],a.p)&&!bridgeAt(x,z))
 function canvas(w,h=w){const el=document.createElement('canvas');el.width=w;el.height=h;return el.getContext('2d',{willReadFrequently:true})}
 function texture(c){
  const t=new T.CanvasTexture(c.canvas)
@@ -29,7 +38,7 @@ function texture(c){
 const paths=(c,p)=>{c.beginPath();p.forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))}
 const fill=(c,p,color)=>{paths(c,p);c.fillStyle=color;c.fill()}
 const stroke=(c,p,color,w)=>{paths(c,p);c.lineWidth=w;c.strokeStyle=color;c.stroke()}
-const zones=[
+const zones=data.zones||[
  [[-763,107],[-594,45],[54,-188],[72,-147],[139,-173],[318,192],[-277,423],[-505,488],[-619,425]],
  [[-691,559],[-367,492],[-95,733],[-169,1200],[-677,1200]],
  [[-975,-306],[-590,-188],[-698,-62],[-653,39],[-946,102]],
@@ -66,11 +75,18 @@ function ground(scene){
  const c=canvas(4096)
  c.scale(4096/size,4096/size);c.translate(1100,900)
  drawBase(c)
+ if(isHandan){
  c.save();c.rotate(-.334);c.fillStyle='#e6dbc6';c.fillRect(-96,-27,192,57)
  c.beginPath();c.ellipse(0,25,58,32,0,0,PI*2);c.fill()
  c.fillStyle='#c2b6a5';c.fillRect(-48,24,96,15)
  for(let i=0;i<7;i++){c.fillStyle='#ffffff18';c.fillRect(-40+i*12,77,6,49)}
  c.restore()
+ }else if(id==='jiangwan'){
+  c.beginPath();c.arc(0,-8,40,0,PI*2);c.fillStyle='#e7d7be';c.fill();c.strokeStyle='#a79982';c.lineWidth=1;c.stroke()
+  c.beginPath();c.arc(0,-8,19,0,PI*2);c.fillStyle='#cabead';c.fill()
+ }else if(id==='fenglin'){
+  fill(c,[[1,-67],[61,-91],[94,-11],[36,11]],'#98bc5e')
+ }
  for(const b of B){
   stroke(c,b.p,'#d6cebc',3)
   for(let k=7;k>0;k-=2)stroke(c,b.p,'#22324219',k)
@@ -81,8 +97,15 @@ function ground(scene){
  for(const b of B){fill(mask,b.p,'black');stroke(mask,b.p,'black',5)}
  for(const a of A)if(a.k!=='park')fill(mask,a.p,'black')
  for(const r of R)stroke(mask,r.p,'black',r.w+3.5)
+ if(isHandan){
  mask.save();mask.rotate(-.334);mask.fillStyle='black';mask.fillRect(-105,-32,210,70);mask.fillRect(-61,30,122,36);mask.fillRect(-46,62,92,84);mask.restore()
  mask.save();mask.translate(-554.5,270.5);mask.rotate(-.529);mask.fillRect(-18,6,36,86);mask.restore()
+ }else if(id==='jiangwan'){
+  fill(mask,[[105,-100],[162,-70],[160,58],[93,19]],'black')
+  mask.beginPath();mask.arc(0,-8,60,0,PI*2);mask.fill()
+ }else if(id==='fenglin')fill(mask,[[-15,-62],[60,-92],[101,-5],[14,21]],'black')
+ for(const [, , , [x,z,u,,v]] of shots)stroke(mask,[[x,z],[u,v]],'black',isHandan?14:23)
+ if(!isHandan)stroke(mask,campusInfo.route,'black',6)
  const pixels=mask.getImageData(0,0,1100,1100).data
  const trees=[],bins=new Set()
  function tree(x,z,r){
@@ -105,7 +128,7 @@ function ground(scene){
  }
  for(let i=0;i<30000;i++){
   const x=rand()*1850-990,z=rand()*1850-730
-  if(!campus(x,z)&&rand()>.31)continue
+  if(!campus(x,z)&&rand()>(isHandan?.31:.60))continue
   tree(x,z,2.7+rand()*3.7)
  }
  const tex=texture(c),floor=mesh(new T.PlaneGeometry(size,size),new T.MeshLambertMaterial({map:tex}))
@@ -160,8 +183,8 @@ export function buildWorld(scene){
  for(const b of B){
   const {p,h,x,z,n}=b
   if(n==='光华楼'||n==='老校门')continue
-  const historic=x< -397&&z>190&&z<480
-  const type=historic?1:h>40?3:pick([0,0,1,2,2,3])
+  const historic=isHandan?x< -397&&z>190&&z<480:id==='fenglin'&&/东一号楼|康泉/.test(n)
+  const type=historic?1:id==='jiangwan'&&/李兆基|廖凯原/.test(n)?0:id==='zhangjiang'&&n?2:h>40?3:pick([0,0,1,2,2,3])
   const wall=walls[type]
   const roof=col(historic||type===1?pick(['#a3432a','#b25839','#bd6048']):pick(['#d2c8b9','#cfcbc3','#e1d7c9','#b2b6b5']))
   const triangles=T.ShapeUtils.triangulateShape(p.map(([a,d])=>new T.Vector2(a,d)),[])
@@ -197,11 +220,12 @@ export function buildWorld(scene){
  }
  const roof=mesh(geometry(tops.v,'color',tops.c,3),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
  roof.receiveShadow=true;roof.castShadow=false;scene.add(roof);hits.push(roof)
- landmarks(scene,box,panes,hits,find)
+ if(isHandan)landmarks(scene,box,panes,hits,find)
+ else campusDetails(scene,box,panes,id,find)
  // The distant skyline is decorative, beyond the mapped streets.
  for(let i=0;i<1450;i++){
   let x=rand()*3850-1925,z=rand()*3850-1925
-  if(abs(x)<840&&z> -660&&z<1100)continue
+  if(abs(x)<(id==='fenglin'?426:840)&&z>(id==='fenglin'?-446:-660)&&z<(id==='fenglin'?435:1100))continue
   const h=14+rand()**3*116
   box(x,h/2,z,17+rand()*34,h,17+rand()*29,pick(['#94a6b1','#adbcc5','#c3c5c1','#bfcccd']),.34)
  }
@@ -232,5 +256,6 @@ export function buildWorld(scene){
   for(let {mat,maps} of mats){mat.map=maps[+on];mat.emissive.copy(col(on?'#ffbf70':'#000'));mat.emissiveIntensity=on?1.3:0;mat.needsUpdate=true}
   glass.emissive.set(on?'#d49346':'#000000')
  }
- return {season,night,hits}
+ const water=makeWater(scene,A.find(a=>a.n==='日湖'||a.n==='三星河'))
+ return {season,night,hits,water}
 }
