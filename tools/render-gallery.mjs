@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process'
 import {sample,trails} from '../src/views.js'
 const ffmpeg=process.env.FFMPEG||'ffmpeg',fps=24
 const tour=[
- ['handan',0,1],['handan',1,2],['handan',2,1],
+ ['handan',0,1],['handan',1,1],['handan',2,1],
  ['jiangwan',2,1],['jiangwan',0,2],
  ['fenglin',0,2],['fenglin',2,0],
  ['zhangjiang',0,1],['zhangjiang',2,1]
@@ -16,7 +16,7 @@ const tour=[
 const stages={handan:'邯郸',jiangwan:'江湾',fenglin:'枫林',zhangjiang:'张江'}
 const scenes=tour.map(([id,index,season])=>{
  const shot=trails[id][index]
- return {id,season,pose:t=>[shot[1],sample(shot,t),shot[0]]}
+ return {id,season,pose:t=>[shot[1],sample(shot,t),id==='handan'?'光华楼':shot[0]]}
 })
 scenes.push({id:'handan',season:2,pose:t=>{
  const a=1.07-1.4*t,hour=5.5+15*t
@@ -84,8 +84,8 @@ if(!process.argv.includes('--encode')){
     for(const [j,t] of [0,.5,1].entries())await save(t,dir+'/preview'+i+j)
     continue
    }
-   const still={0:.16,1:.45,2:.25,4:.24,5:.43,8:.23}
-   if(i in still)await save(still[i],'media/'+(['lotus','avenue'][i]||id),true)
+   const still={0:.16,1:.45,2:.75,4:.24,5:.43,8:.23}
+   if(i in still)await save(still[i],'media/'+(['handan','guanghua-sunset','guanghua-night'][i]||id),true)
    for(let j=0;j<count;j++){
     const file=i===tour.length?'day'+j:'tour'+(i*count+j)
     await save(j/(count-1),dir+'/'+file)

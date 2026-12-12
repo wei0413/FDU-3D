@@ -2,9 +2,9 @@
 
 # FDU-3D · 漫游复旦四校区
 
-从曦园的一朵荷花出发，沿光华大道走进秋天，最后在光草上看双塔亮灯。
+从光华楼双塔出发，去江湾看日湖倒影，到枫林看红砖白廊，再到张江看彩虹桥。
 
-**[进入 3D 校园](https://wei0413.github.io/FDU-3D/)**　·　[▶ 四校区短片 · 27 秒](https://wei0413.github.io/FDU-3D/media/tour.mp4)　·　[▶ 光华楼的一天 · 12 秒](https://wei0413.github.io/FDU-3D/media/day.mp4)
+**[进入 3D 校园](https://wei0413.github.io/FDU-3D/)**　·　[▶ 四校区短片 · 27 秒](https://wei0413.github.io/FDU-3D/media/tour.mp4?v=guanghua)　·　[▶ 光华楼的一天 · 12 秒](https://wei0413.github.io/FDU-3D/media/day.mp4)
 
 [![点击进入复旦大学三维校园，首页可从上海方位图选择校区](cover.jpg)](https://wei0413.github.io/FDU-3D/)
 
@@ -18,29 +18,25 @@
 
 点击图片开始 **30 秒精选漫游**。每条路线有三个镜头，随时可以暂停、跳站，或点「自由探索」接手镜头。
 
-| [邯郸 · 光草上的双塔 ↗](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | [江湾 · 日湖倒影 ↗](https://wei0413.github.io/FDU-3D/?campus=jiangwan&tour=1) |
+| [邯郸 · 光华楼 ↗](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | [江湾 · 日湖倒影 ↗](https://wei0413.github.io/FDU-3D/?campus=jiangwan&tour=1) |
 | :---: | :---: |
 | [![邯郸校区光华楼双塔](media/handan.jpg)](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | [![秋色中的江湾日湖和李兆基图书馆](media/jiangwan.jpg)](https://wei0413.github.io/FDU-3D/?campus=jiangwan&tour=1) |
-| 曦园荷塘 → 光华大道 → 光华楼 | 日湖 → 李兆基图书馆 → 廖凯原法学楼 |
+| 光华楼 · 正面仰望 → 侧面升空 → 双塔夜景 | 日湖 → 李兆基图书馆 → 廖凯原法学楼 |
 | **[枫林 · 红砖白廊 ↗](https://wei0413.github.io/FDU-3D/?campus=fenglin&tour=1)** | **[张江 · 三星河畔 ↗](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&tour=1)** |
 | [![从颜福庆草坪侧望东一号楼](media/fenglin.jpg)](https://wei0413.github.io/FDU-3D/?campus=fenglin&tour=1) | [![三星河上的彩虹桥和水面倒影](media/zhangjiang.jpg)](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&tour=1) |
 | 颜福庆草坪 → 东一号楼 → 康泉图书馆 | 三星河 → 计算机楼 → 彩虹桥 |
 
-## 邯郸的夏天和秋天
-
-| [曦园荷塘 · 上午九点](https://wei0413.github.io/FDU-3D/?campus=handan&shot=4) | [光华大道 · 午后三点半](https://wei0413.github.io/FDU-3D/?campus=handan&shot=5) |
-| :---: | :---: |
-| [![从曦园东南岸看水面上的荷花](media/lotus.jpg)](https://wei0413.github.io/FDU-3D/?campus=handan&shot=4) | [![光华大道上的金色树冠](media/avenue.jpg)](https://wei0413.github.io/FDU-3D/?campus=handan&shot=5) |
-
-点照片进入同一处机位。试试把光华大道从秋天调回春天，或在曦园压低镜头，让荷花和倒影各占半幅。
-
 ## 光华楼的一天
+
+| [黄昏 · 侧面升空](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | [入夜 · 双塔亮灯](https://wei0413.github.io/FDU-3D/media/day.mp4) |
+| :---: | :---: |
+| [![黄昏时从侧面看光华楼](media/guanghua-sunset.jpg)](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | [![夜色中的光华楼](media/guanghua-night.jpg)](https://wei0413.github.io/FDU-3D/media/day.mp4) |
 
 <div align="center">
 
 [![光华楼从清晨到夜晚的三维延时，点击观看高清视频](media/light.webp)](https://wei0413.github.io/FDU-3D/media/day.mp4)
 
-[▶ 看日出到亮灯 · 12 秒](https://wei0413.github.io/FDU-3D/media/day.mp4)　·　[▶ 看四校区短片 · 27 秒](https://wei0413.github.io/FDU-3D/media/tour.mp4)
+[▶ 看日出到亮灯 · 12 秒](https://wei0413.github.io/FDU-3D/media/day.mp4)　·　[▶ 看四校区短片 · 27 秒](https://wei0413.github.io/FDU-3D/media/tour.mp4?v=guanghua)
 
 </div>
 
@@ -50,7 +46,7 @@
 
 | 校区 | 推荐机位 |
 | --- | --- |
-| [邯郸](https://wei0413.github.io/FDU-3D/?campus=handan) | [曦园荷塘](https://wei0413.github.io/FDU-3D/?campus=handan&shot=4) · [光华大道](https://wei0413.github.io/FDU-3D/?campus=handan&shot=5) · [光草双塔](https://wei0413.github.io/FDU-3D/?campus=handan&shot=1) · [相辉堂](https://wei0413.github.io/FDU-3D/?campus=handan&shot=2) · [老校门](https://wei0413.github.io/FDU-3D/?campus=handan&shot=3) |
+| [邯郸](https://wei0413.github.io/FDU-3D/?campus=handan) | [光华楼双塔](https://wei0413.github.io/FDU-3D/?campus=handan&shot=1) |
 | [江湾](https://wei0413.github.io/FDU-3D/?campus=jiangwan) | [日湖倒影](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=1) · [圆广场拱窗](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=2) · [草坪与法学楼](https://wei0413.github.io/FDU-3D/?campus=jiangwan&shot=3) |
 | [枫林](https://wei0413.github.io/FDU-3D/?campus=fenglin) | [东一号楼](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=1) · [康泉图书馆](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=2) · [红砖楼与树影](https://wei0413.github.io/FDU-3D/?campus=fenglin&shot=3) |
 | [张江](https://wei0413.github.io/FDU-3D/?campus=zhangjiang) | [三星河拱桥](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=1) · [走向计算机楼](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=2) · [专家楼湖畔](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&shot=3) |
@@ -59,7 +55,7 @@
 
 在精选漫游里点「去拍照」，或在自由探索里点「拍照」。点「看站位」查看地图上的蓝色取景方向，点击编号即可切换。拖动调整朝向，滚轮或双指缩放。支持九宫格、原幅、3∶4 和 16∶9 取景，右上角可以调节时刻和季节。链条按钮复制推荐机位的固定链接，不会包含个人调整。点击「存明信片」导出附有地点、时刻和地图署名的 JPEG，收集进度仅保存在当前浏览器。
 
-曦园和光华大道的取景分别参考[复旦大学的曦园介绍](https://fisf.fudan.edu.cn/gov/read-48.html)和[一起走过深秋复旦](https://news.fudan.edu.cn/2023/1130/c251a138321/page.htm)。其他取景主题参考[复旦融媒体的四校区打卡清单](https://news.fudan.edu.cn/2020/0921/c5a106372/page.htm)、[毕业合影记录](https://news.fudan.edu.cn/2024/0614/c2991a141245/page.htm)、[澎湃号江湾声音地图](https://www.thepaper.cn/newsDetail_forward_10923143)、[枫林影像](https://fenglin.fudan.edu.cn/20240/list.htm)和[张江校区图集](https://zjb.fudan.edu.cn/xqjs.htm)。选择标准为有公开影像或文字记录、场景有辨识度、能在模型中找到开阔站位。编号只表示浏览顺序。相机坐标、焦距和时间是模型中的创作建议，未经实地测量。每个机位的参考链接见页面或 `src/campuses.js`。
+取景主题参考[复旦融媒体的四校区打卡清单](https://news.fudan.edu.cn/2020/0921/c5a106372/page.htm)、[毕业合影记录](https://news.fudan.edu.cn/2024/0614/c2991a141245/page.htm)、[澎湃号江湾声音地图](https://www.thepaper.cn/newsDetail_forward_10923143)、[枫林影像](https://fenglin.fudan.edu.cn/20240/list.htm)和[张江校区图集](https://zjb.fudan.edu.cn/xqjs.htm)。选择标准为有公开影像或文字记录、场景有辨识度、能在模型中找到开阔站位。编号只表示浏览顺序。相机坐标、焦距和时间是模型中的创作建议，未经实地测量。每个机位的参考链接见页面或 `src/campuses.js`。
 
 ## 离线体验
 
@@ -72,9 +68,9 @@
 - 精选漫游中按空格暂停或继续，左右方向键切换地标，Esc 进入自由探索。想沿路连续行走，请用下方的「导览」。
 
 - 左键旋转，右键或 Shift 加左键平移，滚轮缩放。触屏支持单指拖动、双指平移和捏合缩放。
-- 按 `/` 搜索建筑和景点。试试“光华楼”“相辉堂”或“二教”。点选楼名或建筑，可切换正面、侧面和俯瞰，也可从附近开始走。
+- 按 `/` 搜索建筑和景点。试试“光华楼”。点选楼名或建筑，可切换正面、侧面和俯瞰，也可从附近开始走。
 - “步行”默认从本校区第一处取景点开始。用 WASD、方向键或摇杆移动，按住左 Shift 加速，拖动环顾。Esc 退出。
-- 每个校区有一条独立的预设导览。邯郸路线从日月路出发，沿光华大道看双塔，再去相辉堂和老校门附近。可暂停或拖动进度，拖动环顾会自动暂停。
+- 每个校区有一条独立的预设导览。可暂停或拖动进度，拖动环顾会自动暂停。
 - 点击右上角时刻，调节日照、窗灯与四季树色。点击指北针朝北，房屋按钮恢复初始视角。
 
 ## 范围与数据

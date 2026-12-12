@@ -37,6 +37,7 @@ try{
  await p.click('.filmstrip [data-school=handan]')
  await p.waitForTimeout(700)
  if(!live)await p.screenshot({path:'cover-mobile.jpg',quality:91})
+ assert.equal(await p.textContent('#stops'),'光华楼')
  await p.click('#watch')
  for(const [k,shots] of Object.entries(trails)){
   if(k!=='handan'){
@@ -45,11 +46,12 @@ try{
   }
   await p.waitForSelector('#loading[hidden]',{state:'attached'})
   await p.click('#playback')
-  if(k==='handan')assert.deepEqual(await p.locator('.chapter').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),['曦园荷塘','光华大道','光华楼'])
+  if(k==='handan')assert.deepEqual(await p.locator('.chapter').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),['正面仰望','侧面升空','双塔夜景'])
   assert.equal(await p.getAttribute('#playback','title'),'继续')
   for(const [i,[label]] of shots.entries()){
    await p.locator('.chapter').nth(i).click()
-   await p.waitForFunction(name=>document.getElementById('landmark').textContent===name,label)
+   await p.waitForFunction(n=>document.querySelectorAll('.chapter')[n].getAttribute('aria-current')==='true',i)
+   assert.equal(await p.textContent('#landmark'),k==='handan'?'光华楼':label)
    await capture('movie-'+k+i)
   }
   await p.click('#playback')
@@ -57,6 +59,7 @@ try{
   if(k==='handan'){
    await p.click('#shootHere')
    assert.equal(await p.textContent('#shotName'),'光草上的双塔')
+   assert.equal(await p.textContent('#time'),'20:00')
    await p.click('#photoExit')
   }else await p.click('#leaveFilm')
   await p.click('#campus')

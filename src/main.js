@@ -373,7 +373,11 @@ let movie=film({camera:camera3,sky,world,hour,season,invalidate:change,finish(po
  movie=null
  const [x,y,z,u,v,w]=pose
  view={x:u,y:v,z:w,d:Math.max(90,hypot(x-u,y-v,z-w)*1.8)*(mobile()?1.4:1),a:atan2(x-u,z-w),e:.39}
- if(shot!==null)photo.preview(shot)
+ if(shot!==null){
+  const filmHour=+$('hour').value
+  photo.preview(shot)
+  if(isHandan)hour(filmHour)
+ }
  change()
 }})
 let last=performance.now()

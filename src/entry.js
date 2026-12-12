@@ -89,7 +89,7 @@ function landing(){
   root.querySelectorAll('[data-school]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.school===k)))
   $('district').textContent='上海 · '+locations[k][2]+'　'+campuses[k].address
   $('school').textContent=campuses[k].name+'校区'
-  $('stops').innerHTML=trails[k].map(([label])=>label).join('<span>→</span>')
+  $('stops').innerHTML=k==='handan'?'光华楼':trails[k].map(([label])=>label).join('<span>→</span>')
   $('count').textContent='0'+(index+1)
   $('explore').href='?campus='+k
   $('watch').href='?campus='+k+'&tour=1'
