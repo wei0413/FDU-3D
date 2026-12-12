@@ -1,3 +1,4 @@
+import {film} from './film.js'
 import * as T from 'three'
 import {campusInfo as info,isHandan,angleFor,id,shotView} from './campuses.js'
 import {studio} from './studio.js'
@@ -326,6 +327,7 @@ joy.onpointermove=e=>{
 }
 joy.onlostpointercapture=()=>{stick=[0,0];joy.firstElementChild.style.transform=''}
 window.onkeydown=e=>{
+ if(movie){movie.key(e);return}
  if(e.key==='Escape'){
   $('campusList').hidden=true;$('campus').setAttribute('aria-expanded','false');if(photo.active){photo.exit();return}
   closePanels();unselect();if(walking())switchTo('orbit');return
@@ -363,9 +365,24 @@ const photo=studio({renderer,scene,light:hour,invalidate:change,current:()=>came
   switchTo(priorMode);view=priorView;priorView=null;hour(priorHour)
  }
 })
+let movie=film({camera:camera3,sky,world,hour,invalidate:change,finish(pose,shot){
+ movie=null
+ const [x,y,z,u,v,w]=pose
+ view={x:u,y:v,z:w,d:Math.max(90,hypot(x-u,y-v,z-w)*1.8)*(mobile()?1.4:1),a:atan2(x-u,z-w),e:.39}
+ if(shot!==null)photo.preview(shot)
+ change()
+}})
 let last=performance.now()
 function frame(now){
- const dt=clamp((now-last)/1000,0,.1);last=now;step(dt)
+ const dt=clamp((now-last)/1000,0,.1);last=now
+ if(movie){
+  if(movie.playing||dirty){
+   movie.frame(now);renderer.render(scene,camera3)
+   dirty=false;$('loading').hidden=true
+  }
+  requestAnimationFrame(frame);return
+ }
+ step(dt)
  if(tween){
   const {start,end,t}=tween,f=clamp((now-t)/840,0,1)
   for(const k in end)view[k]=T.MathUtils.lerp(start[k],end[k],f*f*(3-2*f))

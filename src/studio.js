@@ -22,6 +22,10 @@ function menu(){
  const intro=document.createElement('small')
  intro.textContent='切换校区　·　已收集 '+stamps.size+' / '+allShots.length+' 张明信片'
  $('campusList').append(intro)
+ const shortcuts=document.createElement('div')
+ shortcuts.className='quickLinks'
+ shortcuts.innerHTML='<a href="?start='+id+'">'+icon('home')+' 校区首页</a><a href="?campus='+id+'&tour=1">'+icon('play')+' 精选漫游</a>'
+ $('campusList').append(shortcuts)
  for(const [k,c] of Object.entries(campuses)){
   const a=document.createElement('a');a.href=visit(k)
   if(k===id)a.setAttribute('aria-current','page')

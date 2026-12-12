@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4f3ff">
-<title>复旦大学 · 邯郸校区 | FDU 3D</title>
+<title>漫游复旦四校区 | FDU 3D</title>
 <meta name="description" content="漫游复旦大学邯郸、江湾、枫林、张江四个校区，解锁 12 个拍照机位，制作校园明信片。">
 <meta property="og:title" content="FDU-3D · 漫游复旦四校区">
 <meta property="og:description" content="在浏览器里鸟瞰校园或沿路漫步，看看不同时刻的复旦。">
-<meta property="og:image" content="https://wei0413.github.io/FDU-3D/preview.jpg">
+<meta property="og:image" content="https://wei0413.github.io/FDU-3D/cover.jpg">
 <meta property="og:type" content="website">
 <style>/* CSS */</style></head>
 <body>
+<main id="landing" hidden></main>
+<div id="experience" hidden>
 <canvas id="scene" aria-label="三维校园，拖动旋转，滚轮缩放"></canvas>
 <svg id="sightline" hidden aria-hidden="true"></svg>
 <div id="labels"></div>
@@ -74,6 +76,8 @@
 </section>
 <div id="toast" class="glass" role="status" hidden></div>
 <footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · 非官方模型</footer>
-<div id="loading">正在构建复旦校园…</div>
+<div id="loading"><div>正在构建复旦校园…</div></div>
+</div>
+<section id="film" hidden aria-label="精选漫游"></section>
 <script>/* APP */</script>
 </body></html>

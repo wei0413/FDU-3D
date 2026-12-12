@@ -19,7 +19,7 @@ try{
  const errors=[]
  page.on('pageerror',e=>{console.error(e);errors.push(e)})
  page.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,600));if(m.type()==='error')errors.push(m.text())})
- await page.goto(pathToFileURL('index.html').href)
+ await page.goto(pathToFileURL('index.html').href+'?campus=handan')
  await page.waitForSelector('#loading[hidden]',{state:'attached',timeout:25000})
  const shot=async name=>{await page.waitForTimeout(1100);await page.screenshot({path:name+'.jpg',quality:91})}
  const click=id=>page.locator('#'+id).click({timeout:10000})

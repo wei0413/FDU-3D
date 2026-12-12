@@ -1,11 +1,12 @@
 {
   "name": "fdu-3d",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "covers": "node tools/render-covers.mjs",
     "build": "node build.mjs",
-    "test": "node tools/check.mjs && node tools/check-campuses.mjs",
+    "test": "node tools/check.mjs && node tools/check-campuses.mjs && node tools/check-front.mjs",
     "prepareData": "node tools/prepare.mjs"
   },
   "devDependencies": {

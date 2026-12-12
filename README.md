@@ -1,10 +1,23 @@
 # FDU-3D · 漫游复旦四校区
 
-**[在线漫游校园](https://wei0413.github.io/FDU-3D/)** · [平面地图](plan.jpg) · [夜景](night.jpg) · [手机预览](mobile.jpg)
+**[在线漫游校园](https://wei0413.github.io/FDU-3D/)** · [平面地图](plan.jpg) · [夜景](night.jpg) · [手机首页](cover-mobile.jpg)
 
-在光草仰望双塔，到江湾日湖看倒影，沿着枫林的红砖楼散步，再走过张江的彩虹桥。点击左上角校区名，即可切换四个独立的三维场景。
+在光草仰望双塔，到江湾日湖看倒影，沿着枫林的红砖楼散步，再走过张江的彩虹桥。从首页下方的卡片或上海方位图选择校区，手机上点右上角「校区地图」。进入三维场景后，点击左上角校区名即可切换校区或返回首页。
 
-[![进入复旦大学三维校园](preview.jpg)](https://wei0413.github.io/FDU-3D/)
+[![进入复旦大学三维校园](cover.jpg)](https://wei0413.github.io/FDU-3D/)
+
+## 精选漫游
+
+每条路线 30 秒，分三个镜头。点下方地名可跳站，点「去拍照」切换到对应的推荐机位，点「自由探索」在当前地标附近接手镜头。空格暂停或继续，左右方向键切换，Esc 进入自由探索。以下链接直接开始播放。
+
+| 校区 | 第一站 | 第二站 | 第三站 |
+| --- | --- | --- | --- |
+| [邯郸](https://wei0413.github.io/FDU-3D/?campus=handan&tour=1) | 老校门 | 相辉堂 | 光华楼 |
+| [江湾](https://wei0413.github.io/FDU-3D/?campus=jiangwan&tour=1) | 日湖 | 李兆基图书馆 | 廖凯原法学楼 |
+| [枫林](https://wei0413.github.io/FDU-3D/?campus=fenglin&tour=1) | 颜福庆草坪 | 东一号楼 | 康泉图书馆 |
+| [张江](https://wei0413.github.io/FDU-3D/?campus=zhangjiang&tour=1) | 三星河 | 计算机楼 | 彩虹桥 |
+
+精选漫游使用虚拟镜头与转场，仅供观景。想沿模型中的道路连续行走，可以在「自由探索」中选择「导览」。
 
 | 光华楼前草坪 | 相辉堂 |
 | --- | --- |
@@ -41,6 +54,7 @@
 
 本项目是独立实现的非官方校园可视化，交互灵感来自 [PKU-3D](https://github.com/sldyns/PKU-3D)。覆盖邯郸、江湾、枫林、张江四个校区的主要室外区域和部分周边街区。光华楼双塔、相辉堂入口、老校门、李兆基图书馆拱窗、东一号楼门廊、康泉图书馆和彩虹桥均有局部建模。其余建筑主要按公开轮廓挤出，缺失楼高按楼层或建筑类型估算。外墙、树木、人物、部分地块和远处城市背景为示意。步行有简化的建筑和水面碰撞，导览为预设路线，不提供实地导航或入校指引。
 
+- 首页上海方位示意图使用 [OpenFreeMap](https://openfreemap.org/) 的 [OpenMapTiles](https://openmaptiles.org/) 矢量切片与 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 数据。`src/shanghai.json` 为简化的道路与水系，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 公开。标记表示校区的大致位置，无法用于实地导航。
 - 建筑、道路、绿地与水面来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。`src/campus.json`、`src/jiangwan.json`、`src/fenglin.json` 和 `src/zhangjiang.json` 是按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供的衍生地理数据库，已随源码公开。地图快照取自 2026-12-12，由 VK Maps 的 Overpass 实例提供。转发网页时请保留地图署名，并随附该数据文件或提供其下载链接。
 - 邯郸地图使用以光华楼附近为原点的局部米制坐标，x 向东，z 向南。797 个原始建筑轮廓包含楼体分段和周边建筑。合并光华楼子结构后有 792 个建筑轮廓对象。可搜索 273 条记录，含 259 个不同名称。部分楼号加了按位置推断的区域前缀，重名结果的序号仅用于区分搜索项。
 - 江湾、枫林、张江分别有 141、193、48 个建筑轮廓，含周边建筑。三校区共增加 80 条可搜索记录。各校区使用独立的局部坐标。枫林东苑底色、三星河宽度及彩虹桥位置为近似示意。[张江馆读者服务中心已迁至计算机楼](https://library.fudan.edu.cn/ec/a1/c42851a519329/page.htm)。
@@ -57,7 +71,9 @@ npm run build
 npm test
 ```
 
-构建直接读取已附带的地图数据。测试使用 Playwright Core 和本机 Edge，在桌面与手机视口检查加载、建筑点选、搜索、平面图、漫游、导览进度和夜景，另按每半米一次检查路线是否进入建筑或水面。测试还会检查 12 个推荐站位、校区切换、导览及 JPEG 导出。测试会更新预览截图。
+构建直接读取已附带的地图数据。测试使用 Playwright Core 和本机 Edge，在桌面与手机视口检查加载、建筑点选、搜索、平面图、漫游、导览进度和夜景，另按每半米一次检查路线是否进入建筑或水面。测试还会检查 12 个推荐站位、校区切换、导览及 JPEG 导出。测试还覆盖首页卡片与地图联动、精选路线跳站及拍照切换，并更新预览截图。
+
+首页与方位图位于 `src/entry.js`、`src/front.css`。`src/views.js` 定义镜头位置，`src/film.js` 控制播放。四张封面由三维模型渲染生成，更新封面时先运行 `npm run covers`，再运行 `npm run build`。
 
 `src/world.js` 生成场景，`src/landmarks.js` 构建地标，`src/light.js` 控制天空和光照，`src/main.js` 负责视角、搜索与操作。界面位于 `src/page.html`、`src/icons.js` 和 `src/style.css`。
 
