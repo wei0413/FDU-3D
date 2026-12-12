@@ -45,6 +45,7 @@ try{
   }
   await p.waitForSelector('#loading[hidden]',{state:'attached'})
   await p.click('#playback')
+  if(k==='handan')assert.deepEqual(await p.locator('.chapter').evaluateAll(els=>els.map(e=>e.lastChild.textContent)),['曦园荷塘','光华大道','光华楼'])
   assert.equal(await p.getAttribute('#playback','title'),'继续')
   for(const [i,[label]] of shots.entries()){
    await p.locator('.chapter').nth(i).click()

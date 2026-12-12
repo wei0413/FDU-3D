@@ -30,11 +30,11 @@ function menu(){
   const a=document.createElement('a');a.href=visit(k)
   if(k===id)a.setAttribute('aria-current','page')
   const n=c.shots.filter((_,i)=>stamps.has(stamp(k,i))).length
-  a.innerHTML='<strong>'+c.name+'校区</strong><span>'+c.address+'</span><small>'+n+'/3</small>'
+  a.innerHTML='<strong>'+c.name+'校区</strong><span>'+c.address+'</span><small>'+n+'/'+c.shots.length+'</small>'
   $('campusList').append(a)
  }
 }
-export function studio({renderer,scene,start,stop,light,invalidate,current}){
+export function studio({renderer,scene,season,start,stop,light,invalidate,current}){
  const name=campusInfo.name+'校区'
  document.title='复旦大学 · '+name+' | FDU-3D'
  $('campusName').textContent=name
@@ -84,7 +84,7 @@ export function studio({renderer,scene,start,stop,light,invalidate,current}){
   index=i;map=plan;zoom=1
   const pose=shotView(shots[i][3])
   start(pose,plan)
-  if(!map)light(pose.time)
+  if(!map){light(pose.time);season(shots[i][5])}
   sync()
  }
  function exit(){

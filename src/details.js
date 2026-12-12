@@ -1,7 +1,43 @@
 import * as T from 'three'
 import {Reflector} from 'three/addons/objects/Reflector.js'
 
-// Only the two featured waters get an extra render pass, in camera mode.
+// The featured ponds use an extra reflection pass during close-ups.
+export function lotusGarden(batch,ring,inside){
+ // A low stone rim follows the mapped shoreline. Keep the middle open for reflections.
+ const rocks=[],pads=[],stems=[],petals=[]
+ let seed=39
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const color=arr=>arr[Math.floor(random()*arr.length)]
+ for(let j=1;j<ring.length;j++){
+  const [x,z]=ring[j-1],[u,v]=ring[j],n=Math.ceil(Math.hypot(u-x,v-z)/.54)
+  for(let k=0;k<n;k++){
+   const t=k/n,r=.33+random()*.25
+   rocks.push([x+t*(u-x),0,z+t*(v-z),r,.18+random()*.25,r*.86,color(['#a59785','#928c81','#bbb097']),random()*6])
+  }
+ }
+ for(let j=0;j<640;j++){
+  const x=-45+random()*16,z=300+random()*18
+  if(!inside([x,z],ring)||Math.abs(x+37.5-(z-308)*.48)<1.7&&z<313||pads.some(([a,,b])=>Math.hypot(a-x,b-z)<.62))continue
+  const r=.24+random()*.27
+  pads.push([x,.124+random()*.09,z,r,.048,r*.83,color(['#569b4f','#91ba4c','#478457','#77aa54']),random()*6])
+  if(random()>.32)continue
+  const y=.38+random()*.4
+  stems.push([x,y/2,z,.026,y,.026,'#46753b'])
+  for(let k=0;k<14;k++){
+   const a=k*2.4,h=k<8?.15:.085
+   petals.push([x+h*sin(a),y+(k<8?0:.088),z+h*cos(a),.088,k<8?.12:.145,.104,k<8?'#f07698':'#ffd8da',a])
+  }
+  petals.push([x,y+.19,z,.06,.042,.06,'#ffc842'])
+ }
+ const mat=new T.MeshLambertMaterial({flatShading:true})
+ batch(new T.DodecahedronGeometry(1),mat,rocks,false)
+ const flowers=new T.Group()
+ flowers.add(batch(new T.CylinderGeometry(1,.84,1,11),mat,pads,false),
+  batch(new T.CylinderGeometry(.9,1,1,6),mat,stems,false),
+  batch(new T.IcosahedronGeometry(1),mat,petals,false))
+ // Keep one parent for seasonal visibility and the same world transform.
+ return flowers
+}
 export function makeWater(scene,area){
  if(!area)return
  const ring=area.p.map(([x,z])=>new T.Vector2(x,-z))

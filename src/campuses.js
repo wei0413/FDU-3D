@@ -4,8 +4,11 @@ import fenglin from './fenglin.json' with {type:'json'}
 import zhangjiang from './zhangjiang.json' with {type:'json'}
 
 // Ground camera: eye x,z; target x,y,z; vertical field of view; local hour.
+// A final optional season index selects the intended foliage for a seasonal shot.
 // The links document the subject. All lens settings and directions are editorial suggestions.
 export const sources={
+ lotus:['复旦大学 · 曦园荷花池','https://fisf.fudan.edu.cn/gov/read-48.html'],
+ autumn:['复旦融媒体 · 一起走过深秋复旦','https://news.fudan.edu.cn/2023/1130/c251a138321/page.htm'],
  graduate:['复旦融媒体 · 毕业合影','https://news.fudan.edu.cn/2024/0614/c2991a141245/page.htm'],
  students:['澎湃号 · 毕业季打卡点','https://www.thepaper.cn/newsDetail_forward_13194225'],
  four:['复旦融媒体 · 四校区九处地标','https://news.fudan.edu.cn/2020/0921/c5a106372/page.htm'],
@@ -24,7 +27,9 @@ export const campuses={
  shots:[
  ['光草上的双塔','建筑 · 广角','在光华楼前草坪南侧步道朝西北拍。让中庭落在画面中线，给塔尖留一小段天空。',[47,139,0,61,0,64,15],['students','four']],
  ['相辉堂的红门','毕业合影 · 横构图','在登辉环路靠草坪一侧，向西北对准门额。合影分两排站，留出上方的“相辉堂”三字。',[-522,326,-554,7,270,36,16],['graduate','students']],
- ['老校门留影','人像 · 框景','在老校门东南侧向西北取景。让同伴站在门柱旁，用门洞框住身后的树影。',[-424,427,-433,3.5,410,41,9],['graduate']]
+ ['老校门留影','人像 · 框景','在老校门东南侧向西北取景。让同伴站在门柱旁，用门洞框住身后的树影。',[-424,427,-433,3.5,410,41,9],['graduate']],
+ ['曦园荷塘','水景 · 夏日','从池塘东南岸向西北看。把前景留给荷花，水面中央留一片空白，收进树的倒影。',[-32,317,-38,.65,305,44,9],['lotus'],1],
+ ['光华大道的秋色','林荫 · 纵深','沿光华大道向东看，让两侧树影和路沿向画面中间汇合。试着换到秋季，再看看树冠的颜色。',[-118,196.2,-55,3,174,58,15.5],['autumn'],2]
  ]},
  jiangwan:{name:'江湾',address:'淞沪路 2005 号',data:jiangwan,lead:'李兆基图书馆',plan:[0,0,1570,1420],
  view:[85,-9,9,360,1.04,.55],hot:['李兆基图书馆','廖凯原法学楼','日湖','江湾大草坪','月湖','智华楼','A教学楼','体育馆','食堂','生命科学学院'],

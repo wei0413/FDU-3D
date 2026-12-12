@@ -37,7 +37,7 @@ try{
   assert.equal(await p.textContent('#campusName'),campus.name+'校区')
   await snap(key)
   await click('photo')
-  for(let i=1;i<=3;i++){
+  for(let i=1;i<=campus.shots.length;i++){
    await click('choices button:nth-child('+i+')')
    await snap(key+i)
    assert.equal(await p.textContent('#shotName'),campus.shots[i-1][0])

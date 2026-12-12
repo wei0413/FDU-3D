@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {id,data,shots,campusInfo,isHandan} from './campuses.js'
-import {campusDetails,makeWater} from './details.js'
+import {campusDetails,makeWater,lotusGarden} from './details.js'
 import {landmarks} from './landmarks.js'
 export const {R,A}=data
 export const B=data.B.filter(b=>!isHandan||!(Math.hypot(b.x,b.z)<58&&!b.n))
@@ -104,7 +104,7 @@ function ground(scene){
   fill(mask,[[105,-100],[162,-70],[160,58],[93,19]],'black')
   mask.beginPath();mask.arc(0,-8,60,0,PI*2);mask.fill()
  }else if(id==='fenglin')fill(mask,[[-15,-62],[60,-92],[101,-5],[14,21]],'black')
- for(const [, , , [x,z,u,,v]] of shots)stroke(mask,[[x,z],[u,v]],'black',isHandan?14:23)
+ for(const [, , , [x,z,u,,v],,season] of shots)stroke(mask,[[x,z],[u,v]],'black',season===2?6:isHandan?14:23)
  if(!isHandan)stroke(mask,campusInfo.route,'black',6)
  const pixels=mask.getImageData(0,0,1100,1100).data
  const trees=[],bins=new Set()
@@ -250,12 +250,16 @@ export function buildWorld(scene){
   const palettes=[['#88bc5e','#fcaec4','#acd64f','#f9d7db','#699a50','#8ec54c'],['#437b46','#6ca347','#447f44','#92b944','#38704a','#70a933'],['#e2ad36','#cc6036','#acbc3c','#ec862d','#839139','#f2c638'],['#a8b8b8','#78998b','#aabdb6','#78918b','#b9bfb4','#94b0a7']]
   leaves.forEach((p,j)=>canopy.setColorAt(j,col(palettes[i][Math.floor(p[6]*6)]).multiplyScalar(.82+(j%7)*.061)))
   canopy.instanceColor.needsUpdate=true
+  if(flowers)flowers.visible=i===0||i===1
  }
- season(1)
  function night(on){
   for(let {mat,maps} of mats){mat.map=maps[+on];mat.emissive.copy(col(on?'#ffbf70':'#000'));mat.emissiveIntensity=on?1.3:0;mat.needsUpdate=true}
   glass.emissive.set(on?'#d49346':'#000000')
  }
- const water=makeWater(scene,A.find(a=>a.n==='日湖'||a.n==='三星河'))
+ const pond=isHandan&&A.find(a=>a.k==='water'&&inside([-37,306],a.p))
+ const flowers=pond&&lotusGarden(batch,pond.p,inside)
+ if(flowers)scene.add(flowers)
+ const water=makeWater(scene,pond||A.find(a=>a.n==='日湖'||a.n==='三星河'))
+ season(1)
  return {season,night,hits,water}
 }

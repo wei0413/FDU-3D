@@ -229,10 +229,14 @@ function hour(v){
 }
 $('hour').oninput=e=>hour(e.target.value)
 for(let b of $('hours').children)b.onclick=()=>hour(b.value)
-Array.from($('seasons').children).forEach((b,i)=>b.onclick=()=>{
- for(const x of $('seasons').children)x.classList.toggle('active',x===b)
+let currentSeason=1
+function season(i){
+ if(i==null||currentSeason===i)return
+ currentSeason=i
+ Array.from($('seasons').children).forEach((x,j)=>x.classList.toggle('active',j===i))
  world.season(i);change()
-})
+}
+Array.from($('seasons').children).forEach((b,i)=>b.onclick=()=>season(i))
 hour(15)
 function walk(b){
  switchTo('walk')
@@ -356,7 +360,7 @@ function step(dt){
  change()
 }
 let priorView,priorHour,priorMode
-const photo=studio({renderer,scene,light:hour,invalidate:change,current:()=>camera,
+const photo=studio({renderer,scene,season,light:hour,invalidate:change,current:()=>camera,
  start(pose,plan){
   if(!priorView){priorView={...view};priorMode=mode==='plan'?'plan':'orbit';priorHour=+$('hour').value}
   switchTo(plan?'plan':'photo');person=pose
@@ -365,7 +369,7 @@ const photo=studio({renderer,scene,light:hour,invalidate:change,current:()=>came
   switchTo(priorMode);view=priorView;priorView=null;hour(priorHour)
  }
 })
-let movie=film({camera:camera3,sky,world,hour,invalidate:change,finish(pose,shot){
+let movie=film({camera:camera3,sky,world,hour,season,invalidate:change,finish(pose,shot){
  movie=null
  const [x,y,z,u,v,w]=pose
  view={x:u,y:v,z:w,d:Math.max(90,hypot(x-u,y-v,z-w)*1.8)*(mobile()?1.4:1),a:atan2(x-u,z-w),e:.39}

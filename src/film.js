@@ -4,8 +4,8 @@ import {icon} from './icons.js'
 
 const $=id=>document.getElementById(id)
 const seconds=10
-const photos={handan:[2,1,0],jiangwan:[0,1,2],fenglin:[2,0,1],zhangjiang:[2,1,0]}
-export function film({camera,sky,world,hour,invalidate,finish}){
+const photos={handan:[3,4,0],jiangwan:[0,1,2],fenglin:[2,0,1],zhangjiang:[2,1,0]}
+export function film({camera,sky,world,hour,season,invalidate,finish}){
  if(query.get('tour')!=='1'||query.has('shot'))return null
  const trail=trails[id],duration=seconds*trail.length
  const panel=$('film')
@@ -74,7 +74,7 @@ export function film({camera,sky,world,hour,invalidate,finish}){
    if(elapsed>=duration){playing=false;status()}
    const i=Math.min(Math.floor(elapsed/seconds),trail.length-1),t=elapsed/seconds-i
    if(index!==i){
-    index=i;hour(trail[i][1])
+    index=i;hour(trail[i][1]);season(campusInfo.shots[photos[id][i]][5]??1)
     $('landmark').textContent=trail[i][0]
     tabs.forEach((b,j)=>{
      b.setAttribute('aria-current',String(j===i))
